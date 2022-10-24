@@ -21,6 +21,7 @@ import TooltipIcon from './TooltipIcon'
 import OperatorLastRestake from './OperatorLastRestake';
 import OperatorLastRestakeAlert from './OperatorLastRestakeAlert';
 import CountdownRestake from './CountdownRestake';
+import Address from './Address';
 
 function ValidatorGrants(props) {
   const { grants, wallet, operator, address, network, lastExec } = props
@@ -184,17 +185,17 @@ function ValidatorGrants(props) {
           {error}
         </AlertMessage>
       }
-      <Table>
-        <tbody className="table-sm small">
+      <Table className="small">
+        <tbody>
           <tr>
             <td scope="row">REStake Address</td>
-            <td className="text-break"><span>{operator.botAddress}</span></td>
+            <td className="text-break"><Address address={operator.botAddress} /></td>
           </tr>
           {network.apyEnabled && (
             <tr>
               <td scope="row">
                 <TooltipIcon
-                  icon={<span className="p-0 text-decoration-underline">APY</span>}
+                  icon={<span className="text-decoration-underline">APY</span>}
                   identifier="delegations-apy"
                 >
                   <div className="mt-2 text-center">
@@ -257,12 +258,12 @@ function ValidatorGrants(props) {
             <td scope="row">Grant Status</td>
             <td>
               {grantsValid
-                ? <span className="text-success p-0">Active</span>
+                ? <span className="text-success">Active</span>
                 : grantsExist
                   ? state.maxTokens && smaller(state.maxTokens, reward)
-                    ? <span className="text-danger p-0">Not enough grant remaining</span>
-                    : <span className="text-danger p-0">Invalid / total delegation reached</span>
-                  : <em className="p-0">Inactive</em>}
+                    ? <span className="text-danger">Not enough grant remaining</span>
+                    : <span className="text-danger">Invalid / total delegation reached</span>
+                  : <em>Inactive</em>}
             </td>
           </tr>
           {grantsExist && (
